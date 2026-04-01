@@ -17,7 +17,12 @@
             </div>
             <div>
                 <a href="<?= site_url("posts/{$post['id']}/edit") ?>" class="btn btn-warning me-2">Edit</a>
-                <a href="<?= site_url("posts/{$post['id']}/delete") ?>" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                <form action="<?= site_url("posts/{$post['id']}/delete") ?>" method="post" style="display: inline;" onsubmit="return confirm('Are you sure?')">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="_method" value="DELETE">
+
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
             </div>
         </div>
 
